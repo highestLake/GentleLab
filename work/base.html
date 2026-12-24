@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Gentle Lab · Graded locally gentle quivers and derived invariants" data-zh="Gentle Lab · 分次局部温和箭图与导出不变量">Gentle Lab · Graded locally gentle quivers and derived invariants</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#162f39;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;--accent:#006e66;--dim:#58707c;--border:#dbe4e6;--mono:Consolas,"Microsoft YaHei UI",monospace}
+h1,h2,h3,p{margin:0}h1{font:600 24px Georgia;letter-spacing:-.8px}h2{font-size:17px;letter-spacing:.1px}h3{font-size:15px;margin:15px 0 5px}button,select,input,textarea{color:inherit;font:inherit;background:#fff;border:1px solid #ccd9dd;border-radius:7px;padding:7px 12px;min-width:0}
+button,select{cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap}button:hover,select:hover{color:var(--accent);border-color:#78aaa4;background:#f4fbf9}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #67bcb580;outline-offset:2px}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#005b56}
+header{background:#fff;border-bottom:1px solid var(--border)}.wrap{max-width:1480px;margin:auto;padding:0 3.4%}
+header .wrap,.line,nav,.actions,.tools,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header .wrap{padding-top:16px;padding-bottom:16px;gap:13px}.brand{font-size:14px;color:var(--dim);padding-left:14px;border-left:1px solid var(--border)}
+nav{margin-left:auto}.panels{display:grid;grid-template-columns:1.07fr 1fr;gap:16px;margin:20px 0 16px}
+section{border:1px solid var(--border);border-radius:14px;background:white;min-width:0;box-shadow:0 2px 4px #112d3804;overflow:hidden}
+.panel{display:flex;flex-direction:column}.line{padding:15px 18px 11px}.spacer{flex:1}.sub,.mini,footer,small{color:var(--dim);font-size:12px}.sub{font-size:13px}
+.line button,.tools button{padding:5px 10px}.line .edit{background:#e6f4f1;color:#006459;border-color:#d2e9e4;font-weight:600}
+.tools{padding:0 18px 11px;gap:4px;min-height:44px}
+.tools button{border-color:transparent;color:#405864;background:transparent;font-size:13px}.tools button:hover{background:#eef5f5}.tools .active{background:var(--accent);color:white}.tools .active:hover{background:#075f57}.tools .zoom{font-size:17px;padding:1px 7px;border-color:var(--border)}
+.board{position:relative;border-block:1px solid #e2eaeb;background:radial-gradient(#d8e1e3 .85px,transparent 1px) 0 0/17px 17px,#fbfcfd;height:clamp(292px,25vw,390px);overflow:auto}
+.board>svg{display:block;width:100%;height:100%;user-select:none;touch-action:none}.board.map{background:#fbfcfd}
+#canvas [data-v],#canvas [data-e],#diagram [data-d]{cursor:pointer}
+#canvas [data-e]:hover .path,#canvas .marked .path{stroke:#d06b2a;stroke-width:3.5}
+#canvas .marked rect,#canvas [data-e]:hover rect{fill:#ffeaca;stroke:#e6b687}
+[data-v]:hover circle,.lit circle{stroke:#da7337!important;stroke-width:3!important}
+[data-d]:hover circle{stroke:#d46d38;stroke-width:3}
+.line .sub{font-family:Georgia,serif;font-style:italic;font-size:15px}
+.hint{font-size:12px;color:var(--dim);padding:9px 18px 5px;min-height:34px}.foot{padding:4px 18px 14px;overflow:auto;max-height:155px;font-size:13px;overflow-wrap:anywhere}
+code,textarea,.mono{font-family:var(--mono);font-size:13px}.rel{padding:2px 7px;background:#fff5ec;color:#93451d;border:1px solid #f3e0d3;margin:3px 3px 0 0;font-family:var(--mono)}
+.math{font:italic 18px Georgia;color:#00665f;min-width:20px;display:inline-block}.notation{display:grid;grid-template-columns:22px auto;gap:1px 0;line-height:1.7;align-items:baseline}
+.key{display:inline-block;vertical-align:middle;border-radius:50%;background:#087c72;border:1px solid #087c72;width:11px;height:11px;margin:0 2px}.key.free{background:#fff;border-color:#94a6ad}.key.unmarked{border:1px dashed #758e9d;background:#f1f5fe}
+.results .line{padding-bottom:12px}.metrics{display:grid;grid-template-columns:minmax(200px,2fr) repeat(4,minmax(95px,1fr));margin:0 18px;border-radius:10px;background:#f2f7f7;padding:14px 0}
+.metrics>div{padding:0 20px;border-right:1px solid #d3e1e2;min-width:0}.metrics>div:last-child{border:0}.metrics small{display:block;font-size:13px}.metrics strong{font:600 25px/1.55 Georgia;color:#0c3c43;overflow-wrap:anywhere}.metrics .ag{color:#006e66}.metrics .txt{font:500 16px/2.4 inherit;font-size:16px;font-family:inherit;line-height:2.4;font-weight:500}
+.status{background:#e4f5ec;border-radius:5px;color:#16684b;padding:3px 8px;font-size:12px}.status.warn{background:#fff2df;color:#925214}
+.note{padding:12px 18px;color:#455f6c;font-size:13px;line-height:1.8}
+details{border-top:1px solid #e3ebed}summary{font-weight:600;cursor:pointer;padding:13px 18px}summary:hover{color:var(--accent)}
+.inner{padding:0 18px 16px;overflow:auto}.inner p{margin:6px 0 9px;color:#46606e;font-size:13px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font:13px/1.6 var(--mono);text-align:left;white-space:nowrap}
+th,td{padding:8px 14px;border-bottom:1px solid #e6eded}th{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f8f9;color:#52707b;font-weight:500}tr:hover td{background:#fafbfb}
+footer{padding:15px 0 30px}dialog{border:0;border-radius:15px;padding:24px;width:min(540px,94vw);color:inherit;max-height:90vh;box-shadow:0 12px 60px #15383e28}dialog::backdrop{background:#12303963;backdrop-filter:blur(2px)}
+dialog h2{font-size:19px;margin-bottom:10px}dialog p{font-size:13px;color:#475f6a;margin:4px 0 10px}label{display:block;margin-top:12px;font-weight:600}
+textarea,input{display:block;width:100%;margin:5px 0 3px;font-weight:400}textarea{resize:vertical;line-height:1.65}dialog .actions{margin-top:18px;justify-content:flex-end}
+#error,.error{color:#a64516;overflow-wrap:anywhere}#error{margin-top:10px}.empty{display:grid;place-content:center;height:100%;padding:25px;text-align:center;color:var(--dim)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123b43;color:white;padding:10px 19px;border-radius:10px;z-index:5}
+@media(max-width:1100px){.brand{display:none}.wrap{padding:0 2%}.tools,.line{padding-inline:12px}.tools button{padding-inline:7px}.line .sub{display:none}.metrics>div{padding:0 12px}}
+@media(max-width:880px){.panels{grid-template-columns:1fr}.board{height:326px}.brand{display:block}nav{margin:0;width:100%}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics>div{border:0}.metrics>div:first-child{grid-column:1/-1}header .wrap{padding-inline:14px}.wrap{padding:0 12px}}
+@media(max-width:500px){.board{height:265px}.line h2{font-size:15px}.line button,nav button,nav select{padding:5px 7px}.tools{gap:1px}.tools button{padding-inline:5px}.tools .zoom{font-size:14px}.metrics{margin:0 10px}.tools .mini{font-size:11px}}
+@media print{body{background:white}nav,button:not(.rel),.tools,.hint,footer{display:none}.wrap{padding:0}.panels{grid-template-columns:1fr 1fr}.board{height:240px}.board>svg{width:100%!important;height:100%!important}.foot{max-height:none}.metrics{display:flex;flex-wrap:wrap}.inner{overflow:visible}table{font-size:10px;white-space:normal}section,details,tr{break-inside:avoid}.results{break-inside:auto}}
+#languages{display:inline-flex;align-items:center;padding:3px;border:1px solid #ccd9dd;border-radius:9px;background:#f3f7f7;gap:1px}
+#languages button{font-size:13px;font-weight:600;border:0;background:transparent;color:#45616b;border-radius:5px;line-height:24px;padding:2px 10px}
+#languages button[aria-pressed=true]{color:#fff;background:var(--accent)}
+#languages button[aria-pressed=false]:hover{background:#e1eeec;color:var(--accent)}
+body:lang(en){font-family:"Segoe UI",Arial,sans-serif}
+html:lang(en) .tools button:not(.zoom){padding-inline:8px}
+html:lang(en) .line h2{font-size:16px}
+html:lang(en) .metrics>div:last-child{padding-right:8px}
+@media (min-width:1101px) and (max-width:1320px){.brand{display:none}}
+@media(max-width:980px){header .wrap{gap:8px}.brand{display:none}nav{gap:5px}}
+@media(max-width:880px){#languages{margin-left:auto;order:1}nav{order:2}.brand{display:none}}
+@media(max-width:550px){html:lang(en) .tools button:not(.zoom){padding-inline:4px;font-size:12px}.tools{gap:3px}.tools .spacer{display:none}.line{padding:12px}.tools .zoom{padding-inline:5px}nav{gap:6px}.line .sub{display:none}html:lang(en) .line h2{font-size:15px}}
+footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;justify-content:space-between}
+footer a{color:var(--accent);text-underline-offset:3px;white-space:nowrap;font-weight:600}
+footer a:hover{color:#054e49}
+footer cite{font-family:Georgia,serif;font-size:14px}
+footer .license{flex-basis:100%;border:0}
+footer .license summary{width:fit-content;padding:2px 0;color:var(--accent)}
+footer .license pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--mono);margin:8px 0}
+@media print{#languages{display:none}footer{display:block}footer .local-note{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006e66"/><path d="M9 24 17 9 27 23Z M10 24 Q22 32 26 23" fill="none" stroke="#b4e6df" stroke-width="1.65"/><g fill="white"><circle cx="9" cy="24" r="3.3"/><circle cx="17" cy="9" r="3.3"/><circle cx="27" cy="23" r="3.3"/></g></svg>
+<h1>Gentle Lab</h1><span class="brand" data-en="Graded locally gentle quivers and derived invariants" data-zh="分次局部温和箭图与导出不变量">Graded locally gentle quivers and derived invariants</span>
+<nav><select id="examples" aria-label="Load an example" data-en-label="Load an example" data-zh-label="载入示例"></select><button id="new" data-en="＋ New" data-zh="＋ 新建">＋ New</button><button id="undo" title="Undo (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)" data-zh-title="撤销上一步 Ctrl+Z" data-en="↶ Undo" data-zh="↶ 撤销">↶ Undo</button><button id="help" data-en="Help" data-zh="使用说明">Help</button><button id="save" class="primary" data-en="Export / Import" data-zh="导出 / 导入">Export / Import</button></nav>
+<div id="languages" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
+<button type="button" data-language="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+<button type="button" data-language="zh" lang="zh-CN" aria-pressed="false" aria-label="中文">中文</button>
+</div>
+</div></header>
+<main class="wrap">
+<div class="panels">
+<section class="panel">
+<div class="line"><h2 data-en="Graded locally gentle quiver" data-zh="分次局部温和箭图">Graded locally gentle quiver</h2><span class="sub">kQ / I</span><span class="spacer"></span><button id="layout" data-en="Layout" data-zh="重排">Layout</button><button id="editQ" class="edit" data-en="Text input" data-zh="文本输入">Text input</button></div>
+<div class="tools" id="tools"><button data-mode="move" data-en="Move" data-zh="移动">Move</button><button data-mode="vertex" data-en="＋ Vertex" data-zh="＋ 顶点">＋ Vertex</button><button data-mode="arrow" data-en="↗ Arrow" data-zh="↗ 箭头">↗ Arrow</button><button data-mode="relation" data-en="Zero relation" data-zh="零关系">Zero relation</button><button data-mode="remove" data-en="Delete" data-zh="删除">Delete</button><span class="spacer"></span><button class="zoom" data-zoom="q-" aria-label="Zoom out of the quiver" data-en-label="Zoom out of the quiver" data-zh-label="缩小箭图">−</button><button class="zoom" data-zoom="q+" aria-label="Zoom in on the quiver" data-en-label="Zoom in on the quiver" data-zh-label="放大箭图">＋</button></div>
+<div class="board"><svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="Quiver canvas" data-en-label="Quiver canvas" data-zh-label="箭图画布"></svg></div>
+<div id="guide" class="hint"></div>
+<div class="foot" id="relations"></div>
+</section>
+<section class="panel">
+<div class="line"><h2 data-en="Graded marked map" data-zh="分次标记地图">Graded marked map</h2><span class="spacer"></span><button id="editM" class="edit" data-en="Enter ζ, α, η" data-zh="输入 ζ, α, η">Enter ζ, α, η</button></div>
+<div class="tools"><span class="mini"><i class="key"></i> <span data-en="Initial dart" data-zh="初始 dart">Initial dart</span>　<i class="key free"></i> <span data-en="Other dart" data-zh="其他 dart">Other dart</span>　<i class="key unmarked"></i> <span data-en="Interior point" data-zh="内点">Interior point</span></span><span class="spacer"></span><button class="zoom" data-zoom="m-" aria-label="Zoom out of the map" data-en-label="Zoom out of the map" data-zh-label="缩小地图">−</button><button class="zoom" data-zoom="m+" aria-label="Zoom in on the map" data-en-label="Zoom in on the map" data-zh-label="放大地图">＋</button></div>
+<div class="board map" id="mapBoard"></div>
+<div id="mapGuide" class="hint"></div><div class="foot" id="notation"></div>
+</section></div>
+<section id="results" class="results" aria-live="polite"></section>
+<footer>
+  <span lang="en">Haigang Hu, Xiao-Chuang Wang, Yu Ye. <cite>Marked combinatorial maps and locally gentle algebras</cite> (2026).
+    <a href="https://arxiv.org/abs/2612.38787" target="_blank" rel="noopener noreferrer">arXiv:2612.38787</a>
+  </span>
+  <span class="local-note" data-en="Runs offline. Data stays on this page." data-zh="离线计算，数据仅保留在本页。">Runs offline. Data stays on this page.</span>
+  <details class="license">
+    <summary data-en="Software license · MIT" data-zh="软件许可证 · MIT">Software license · MIT</summary>
+    <pre lang="en" id="license-text"><!--LICENSE--></pre>
+  </details>
+</footer>
+</main>
+<dialog id="modal"><form id="form"><h2 id="title"></h2><div id="fields"></div><div id="error" role="alert"></div><div class="actions"><button type="button" id="cancel" data-en="Cancel" data-zh="取消">Cancel</button><button class="primary" id="apply" data-en="Apply and compute" data-zh="应用并计算">Apply and compute</button></div></form></dialog><div id="toast" hidden></div>
+<script>
+/*CORE*/
+</script><script>
+/*UI*/
+</script></body></html>

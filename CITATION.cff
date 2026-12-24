@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Gentle Lab, please cite the paper below and record the software release or commit used."
+type: software
+license: MIT
+title: "Gentle Lab"
+authors:
+  - name: "Gentle Lab contributors"
+preferred-citation:
+  type: article
+  title: "Marked combinatorial maps and locally gentle algebras"
+  authors:
+    - family-names: "Hu"
+      given-names: "Haigang"
+    - family-names: "Wang"
+      given-names: "Xiao-Chuang"
+    - family-names: "Ye"
+      given-names: "Yu"
+  journal: "arXiv preprint arXiv:2612.38787"
+  year: 2026
+  doi: "10.48550/arXiv.2612.38787"
+  url: "https://arxiv.org/abs/2612.38787"
